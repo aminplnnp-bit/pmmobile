@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PM Mobile - Preventive Maintenance</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Login Screen */
+        .login-screen {
+            padding: 40px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .app-title {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .app-subtitle {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+
+        .login-form {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.9);
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #45a049;
+        }
+
+        .biometric-login {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .biometric-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .biometric-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        /* Admin Dashboard - Blue Theme */
+        .dashboard.admin-theme {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+
+        .dashboard.admin-theme .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+
+        /* Verifikator Dashboard - Orange Theme */
+        .dashboard.verifikator-theme {
+            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+        }
+
+        .dashboard.verifikator-theme .header {
+            background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+        }
+
+        /* Teknisi Dashboard - Green Theme */
+        .dashboard.teknisi-theme {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        .dashboard.teknisi-theme .header {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+            margin-top: -20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .menu-item {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .menu-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        /* Role-specific menu colors */
+        .admin-theme .menu-icon {
+            color: #1e40af;
+        }
+
+        .verifikator-theme .menu-icon {
+            color: #ea580c;
+        }
+
+        .teknisi-theme .menu-icon {
+            color: #059669;
+        }
+
+        .menu-text {
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Work Order List */
+        .wo-list {
+            display: none;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        .wo-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            color: #667eea;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        .wo-item {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            cursor: pointer;
+            border-left: 4px solid #ddd;
+        }
+
+        /* Role-specific WO item colors */
+        .wo-item.admin-wo {
+            border-left-color: #1e40af;
+        }
+
+        .wo-item.verifikator-wo {
+            border-left-color: #ea580c;
+        }
+
+        .wo-item.teknisi-wo {
+            border-left-color: #059669;
+        }
+
+        .wo-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .wo-details {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .wo-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-progress {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* Work Order Detail */
+        .wo-detail {
+            display: none;
+            background: #f5f6fa;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .detail-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        .photo-upload {
+            margin-top: 15px;
+        }
+
+        .upload-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .photo-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .photo-item {
+            aspect-ratio: 1;
+            background: #f0f0f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: #ccc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .action-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Schedule Calendar */
+        .schedule {
+            display: none;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        .calendar-header {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .calendar-nav button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: #ddd;
+            margin: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .calendar-day {
+            background: white;
+            padding: 15px 5px;
+            text-align: center;
+            font-size: 0.9em;
+            cursor: pointer;
+        }
+
+        .calendar-day.has-task {
+            background: #e3f2fd;
+            color: #1976d2;
+            font-weight: bold;
+        }
+
+        /* Reports */
+        .reports {
+            display: none;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .chart-placeholder {
+            height: 200px;
+            background: linear-gradient(45deg, #f0f2f5, #e1e5ea);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .stats-grid, .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            transition: width 0.3s;
+        }
+
+        .qr-scanner {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .scan-area {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #667eea;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="logo">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <h1 class="app-title">PM Mobile</h1>
+            <p class="app-subtitle">Preventive Maintenance System</p>
+            
+            <div class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password">
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="userRole">
+                        <option value="">Pilih Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="spv_k3">SPV K3</option>
+                        <option value="spv_operator">SPV Operator</option>
+                        <option value="spv_mekanik">SPV Mekanik</option>
+                        <option value="spv_rendal">SPV Rendal Pemeliharaan</option>
+                        <option value="teknisi_mesin1">Teknisi Mesin 1</option>
+                        <option value="teknisi_mesin2">Teknisi Mesin 2</option>
+                        <option value="teknisi_listrik">Teknisi Listrik</option>
+                        <option value="teknisi_ic">Teknisi Instrumen Control</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                
+                <div class="biometric-login">
+                    <button class="biometric-btn" onclick="biometricLogin('fingerprint')">
+                        <i class="fas fa-fingerprint"></i>
+                    </button>
+                    <button class="biometric-btn" onclick="biometricLogin('face')">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="dashboard">
+            <div class="header">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div>
+                        <div id="userName">John Doe</div>
+                        <div id="userRoleDisplay" style="font-size: 0.8em; opacity: 0.8;">Teknisi Mesin 1</div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <div style="font-size: 0.9em; opacity: 0.8;">
+                    <i class="fas fa-calendar"></i> 
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #ff6b6b;">12</div>
+                    <div class="stat-label">WO Hari Ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #4ecdc4;">8</div>
+                    <div class="stat-label">Selesai</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #ffa726;">3</div>
+                    <div class="stat-label">Overdue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: #ab47bc;">5</div>
+                    <div class="stat-label">Menunggu Verifikasi</div>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item" onclick="showWorkOrders()">
+                    <div class="menu-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <div class="menu-text">Work Orders</div>
+                </div>
+                <div class="menu-item" onclick="showSchedule()">
+                    <div class="menu-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="menu-text">Jadwal</div>
+                </div>
+                <div class="menu-item" onclick="showQRScanner()">
+                    <div class="menu-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <div class="menu-text">QR Scanner</div>
+                </div>
+                <div class="menu-item" onclick="showReports()">
+                    <div class="menu-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="menu-text">Laporan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Work Order List -->
+        <div id="woList" class="wo-list">
+            <div class="wo-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Work Orders</h2>
+            </div>
+
+            <div class="wo-item" onclick="showWorkOrderDetail(1)">
+                <div class="wo-title">PM Generator Unit 1</div>
+                <div class="wo-details">
+                    <i class="fas fa-map-marker-alt"></i> Mesin 1 - Generator Hall<br>
+                    <i class="fas fa-clock"></i> 15 Desember 2024 - 08:00
+                </div>
+                <div class="wo-status status-pending">Menunggu Verifikasi</div>
+            </div>
+
+            <div class="wo-item" onclick="showWorkOrderDetail(2)">
+                <div class="wo-title">Inspeksi Transformer 20kV</div>
+                <div class="wo-details">
+                    <i class="fas fa-map-marker-alt"></i> Listrik - Switchyard<br>
+                    <i class="fas fa-clock"></i> 15 Desember 2024 - 10:00
+                </div>
+                <div class="wo-status status-progress">Sedang Dikerjakan</div>
+            </div>
+
+            <div class="wo-item" onclick="showWorkOrderDetail(3)">
+                <div class="wo-title">Kalibrasi Flow Meter</div>
+                <div class="wo-details">
+                    <i class="fas fa-map-marker-alt"></i> Instrumen - Control Room<br>
+                    <i class="fas fa-clock"></i> 14 Desember 2024 - 14:00
+                </div>
+                <div class="wo-status status-completed">Selesai</div>
+            </div>
+        </div>
+
+        <!-- Work Order Detail -->
+        <div id="woDetail" class="wo-detail">
+            <div class="wo-header">
+                <button class="back-btn" onclick="showWorkOrders()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Detail Work Order</h2>
+            </div>
+
+            <div class="detail-section">
+                <div class="section-title">Informasi WO</div>
+                <p><strong>ID:</strong> WO-2024-001</p>
+                <p><strong>Judul:</strong> PM Generator Unit 1</p>
+                <p><strong>Lokasi:</strong> Mesin 1 - Generator Hall</p>
+                <p><strong>Jadwal:</strong> 15 Desember 2024 - 08:00</p>
+                <p><strong>Priority:</strong> Normal</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 30%"></div>
+                </div>
+                <p style="font-size: 0.9em; color: #666;">Progress: 30%</p>
+            </div>
+
+            <div class="detail-section">
+                <div class="section-title">Checklist Pemeliharaan</div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1" onchange="updateProgress()">
+                    <label for="check1">Periksa oli mesin dan level coolant</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2" onchange="updateProgress()">
+                    <label for="check2">Inspeksi visual kondisi bearing</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3" onchange="updateProgress()">
+                    <label for="check3">Test vibrasi generator</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4" onchange="updateProgress()">
+                    <label for="check4">Periksa sistem cooling</label>
+                </div>
+                
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5" onchange="updateProgress()">
+                    <label for="check5">Test load generator 50%</label>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <div class="section-title">Upload Foto</div>
+                <div class="photo-upload">
+                    <button class="upload-btn" onclick="uploadPhoto()">
+                        <i class="fas fa-camera"></i> Ambil Foto
+                    </button>
+                    <button class="upload-btn" onclick="uploadVideo()">
+                        <i class="fas fa-video"></i> Record Video
+                    </button>
+                </div>
+                <div class="photo-preview" id="photoPreview">
+                    <div class="photo-item">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/287ba8b6-9339-48c0-a770-a5314450050f.png" alt="Generator oil level check showing normal levels with clear yellow oil in sight glass" />
+                    </div>
+                    <div class="photo-item">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="photo-item">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <div class="section-title">Catatan</div>
+                <textarea placeholder="Tambahkan catatan pekerjaan..." style="width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; resize: vertical;"></textarea>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-success" onclick="completeWO()">
+                    <i class="fas fa-check"></i> Selesai
+                </button>
+                <button class="btn-danger" onclick="rejectWO()">
+                    <i class="fas fa-times"></i> Tolak
+                </button>
+            </div>
+        </div>
+
+        <!-- Schedule -->
+        <div id="schedule" class="schedule">
+            <div class="wo-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Jadwal Pemeliharaan</h2>
+            </div>
+
+            <div class="calendar-header">
+                <div class="calendar-nav">
+                    <button onclick="previousMonth()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h3 id="currentMonth">Desember 2024</h3>
+                    <button onclick="nextMonth()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="calendar-grid">
+                <div class="calendar-day" style="background: #f0f0f0; font-weight: bold;">Min</div>
+                <div class="calendar-day" style="background: #f0f0f0; font-weight: bold;">Sen</div>
+                <div class="calendar-day" style="background: #f0f0f0; font-weight: bold;">Sel</div>
+                <div class="calendar-day" style="background: #f0f0f0; font-weight: bold;">Rab</div>
+                <div class="calendar-day" style="background: #f0f0f0; font-weight: bold;">Kam</div>
+                <div class="calendar-day" style="background: #f0f0f0; font-weight: bold;">Jum</div>
+                <div class="calendar-day" style="background: #f0f0f0; font-weight: bold;">Sab</div>
+                
+                <div class="calendar-day">1</div>
+                <div class="calendar-day">2</div>
+                <div class="calendar-day">3</div>
+                <div class="calendar-day">4</div>
+                <div class="calendar-day">5</div>
+                <div class="calendar-day">6</div>
+                <div class="calendar-day">7</div>
+                <div class="calendar-day">8</div>
+                <div class="calendar-day">9</div>
+                <div class="calendar-day">10</div>
+                <div class="calendar-day">11</div>
+                <div class="calendar-day">12</div>
+                <div class="calendar-day">13</div>
+                <div class="calendar-day">14</div>
+                <div class="calendar-day has-task">15</div>
+                <div class="calendar-day has-task">16</div>
+                <div class="calendar-day">17</div>
+                <div class="calendar-day has-task">18</div>
+                <div class="calendar-day">19</div>
+                <div class="calendar-day">20</div>
+                <div class="calendar-day">21</div>
+                <div class="calendar-day has-task">22</div>
+                <div class="calendar-day">23</div>
+                <div class="calendar-day">24</div>
+                <div class="calendar-day">25</div>
+                <div class="calendar-day">26</div>
+                <div class="calendar-day">27</div>
+                <div class="calendar-day">28</div>
+                <div class="calendar-day">29</div>
+                <div class="calendar-day">30</div>
+                <div class="calendar-day">31</div>
+            </div>
+        </div>
+
+        <!-- QR Scanner -->
+        <div id="qrScanner" class="wo-list">
+            <div class="wo-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>QR Code Scanner</h2>
+            </div>
+
+            <div class="qr-scanner">
+                <h3>Scan QR Code Mesin</h3>
+                <div class="scan-area">
+                    <i class="fas fa-qrcode" style="font-size: 4em; color: #667eea;"></i>
+                </div>
+                <p>Arahkan kamera ke QR Code yang ada di mesin untuk membuka Work Order</p>
+                <button class="btn-primary" onclick="simulateQRScan()" style="width: auto; margin-top: 20px;">
+                    <i class="fas fa-camera"></i> Mulai Scan
+                </button>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div id="reports" class="reports">
+            <div class="wo-header">
+                <button class="back-btn" onclick="showDashboard()">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Laporan & Analitik</h2>
+            </div>
+
+            <div class="chart-container">
+                <h3>Grafik WO Bulanan</h3>
+                <div class="chart-placeholder">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/46f6afa5-e274-476f-b38d-d515900f4f9e.png" alt="Bar chart showing monthly work order completion rates with green bars for completed, yellow for pending, and red for overdue tasks" />
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Status Mesin</h3>
+                <div class="chart-placeholder">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/381de673-037f-439d-9927-4842e55edc3b.png" alt="Pie chart displaying machine status distribution with sections for operational (green), under maintenance (yellow), and critical (red)" />
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Performance Overview</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 15px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #4CAF50;">94%</div>
+                        <div style="color: #666;">Completion Rate</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #ff6b6b;">2.5h</div>
+                        <div style="color: #666;">Avg Response Time</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #4ecdc4;">156</div>
+                        <div style="color: #666;">Total WO This Month</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2em; font-weight: bold; color: #ffa726;">98.2%</div>
+                        <div style="color: #666;">Uptime</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = {
+            name: '',
+            role: '',
+            roleDisplay: ''
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDateTime();
+            setInterval(updateDateTime, 60000); // Update every minute
+        });
+
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('userRole').value;
+
+            if (!username || !password || !role) {
+                showNotification('Mohon lengkapi semua field', 'error');
+                return;
+            }
+
+            // Simulate authentication
+            currentUser.name = username;
+            currentUser.role = role;
+            currentUser.roleDisplay = getRoleDisplay(role);
+
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRoleDisplay').textContent = currentUser.roleDisplay;
+
+            showNotification('Login berhasil! Selamat datang ' + currentUser.name);
+            showDashboard();
+        }
+
+        // Biometric login
+        function biometricLogin(type) {
+            showNotification('Fitur ' + (type === 'fingerprint' ? 'Sidik Jari' : 'Face ID') + ' sedang dalam pengembangan');
+        }
+
+        // Get role display name
+        function getRoleDisplay(role) {
+            const roleMap = {
+                'admin': 'Administrator',
+                'spv_k3': 'SPV K3',
+                'spv_operator': 'SPV Operator', 
+                'spv_mekanik': 'SPV Mekanik',
+                'spv_rendal': 'SPV Rendal Pemeliharaan',
+                'teknisi_mesin1': 'Teknisi Mesin 1',
+                'teknisi_mesin2': 'Teknisi Mesin 2',
+                'teknisi_listrik': 'Teknisi Listrik',
+                'teknisi_ic': 'Teknisi Instrumen Control'
+            };
+            return roleMap[role] || role;
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            hideAllScreens();
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('dashboard').classList.add('fade-in');
+            customizeDashboardByRole();
+        }
+
+        // Show work orders
+        function showWorkOrders() {
+            hideAllScreens();
+            document.getElementById('woList').style.display = 'block';
+            document.getElementById('woList').classList.add('fade-in');
+        }
+
+        // Show work orders
+        function showWorkOrders() {
+            hideAllScreens();
+            document.getElementById('woList').style.display = 'block';
+            document.getElementById('woList').classList.add('fade-in');
+            customizeWorkOrdersByRole();
+        }
+
+        // Show work order detail
+        function showWorkOrderDetail(id) {
+            hideAllScreens();
+            document.getElementById('woDetail').style.display = 'block';
+            document.getElementById('woDetail').classList.add('fade-in');
+        }
+
+        // Show work order detail
+        function showWorkOrderDetail(id) {
+            hideAllScreens();
+            document.getElementById('woDetail').style.display = 'block';
+            document.getElementById('woDetail').classList.add('fade-in');
+            customizeWorkOrderDetailByRole(id);
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Randomly update some stats
+            const statNumbers = document.querySelectorAll('.stat-number');
+            if (Math.random() > 0.95) { // 5% chance every interval
+                const randomStat = statNumbers[Math.floor(Math.random() * statNumbers.length)];
+                const currentValue = parseInt(randomStat.textContent);
+                randomStat.textContent = currentValue + (Math.random() > 0.5 ? 1 : -1);
+            }
+        }, 5000);
+
+        // Customize dashboard based on user role
+        function customizeDashboardByRole() {
+            const dashboard = document.getElementById('dashboard');
+            const menuGrid = document.querySelector('.menu-grid');
+            
+            // Remove existing theme classes
+            dashboard.classList.remove('admin-theme', 'verifikator-theme', 'teknisi-theme');
+            
+            // Reset menu
+            menuGrid.innerHTML = '';
+            
+            // Role-specific themes, menus and stats
+            if (currentUser.role === 'admin') {
+                // ADMIN ROLE - Blue Theme
+                dashboard.classList.add('admin-theme');
+                menuGrid.innerHTML = `
+                    <div class="menu-item" onclick="showWorkOrders()">
+                        <div class="menu-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="menu-text">Kelola WO</div>
+                    </div>
+                    <div class="menu-item" onclick="showDataImport()">
+                        <div class="menu-icon"><i class="fas fa-file-import"></i></div>
+                        <div class="menu-text">Import Data</div>
+                    </div>
+                    <div class="menu-item" onclick="showUserManagement()">
+                        <div class="menu-icon"><i class="fas fa-users"></i></div>
+                        <div class="menu-text">Kelola User</div>
+                    </div>
+                    <div class="menu-item" onclick="showSchedule()">
+                        <div class="menu-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="menu-text">Jadwal PM</div>
+                    </div>
+                    <div class="menu-item" onclick="showReports()">
+                        <div class="menu-icon"><i class="fas fa-chart-bar"></i></div>
+                        <div class="menu-text">Laporan</div>
+                    </div>
+                    <div class="menu-item" onclick="showSettings()">
+                        <div class="menu-icon"><i class="fas fa-cog"></i></div>
+                        <div class="menu-text">Pengaturan</div>
+                    </div>`;
+                    
+            } else if (['spv_k3', 'spv_operator', 'spv_mekanik', 'spv_rendal'].includes(currentUser.role)) {
+                // VERIFIKATOR ROLES - Orange Theme
+                dashboard.classList.add('verifikator-theme');
+                
+                if (currentUser.role === 'spv_rendal') {
+                    menuGrid.innerHTML = `
+                        <div class="menu-item" onclick="showWorkOrders()">
+                            <div class="menu-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <div class="menu-text">WO Siap Tutup</div>
+                        </div>
+                        <div class="menu-item" onclick="showSchedule()">
+                            <div class="menu-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="menu-text">Jadwal</div>
+                        </div>
+                        <div class="menu-item" onclick="showReports()">
+                            <div class="menu-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div class="menu-text">Laporan</div>
+                        </div>
+                        <div class="menu-item" onclick="showSettings()">
+                            <div class="menu-icon"><i class="fas fa-history"></i></div>
+                            <div class="menu-text">History</div>
+                        </div>`;
+                } else {
+                    menuGrid.innerHTML = `
+                        <div class="menu-item" onclick="showWorkOrders()">
+                            <div class="menu-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="menu-text">Verifikasi WO</div>
+                        </div>
+                        <div class="menu-item" onclick="showSchedule()">
+                            <div class="menu-icon"><i class="fas fa-calendar-alt"></i></div>
+                            <div class="menu-text">Jadwal</div>
+                        </div>
+                        <div class="menu-item" onclick="showReports()">
+                            <div class="menu-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div class="menu-text">Laporan</div>
+                        </div>
+                        <div class="menu-item" onclick="showApprovalHistory()">
+                            <div class="menu-icon"><i class="fas fa-history"></i></div>
+                            <div class="menu-text">History</div>
+                        </div>`;
+                }
+                
+            } else {
+                // TEKNISI ROLES - Green Theme
+                dashboard.classList.add('teknisi-theme');
+                menuGrid.innerHTML = `
+                    <div class="menu-item" onclick="showWorkOrders()">
+                        <div class="menu-icon"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="menu-text">Tugas Saya</div>
+                    </div>
+                    <div class="menu-item" onclick="showQRScanner()">
+                        <div class="menu-icon"><i class="fas fa-qrcode"></i></div>
+                        <div class="menu-text">QR Scanner</div>
+                    </div>
+                    <div class="menu-item" onclick="showSchedule()">
+                        <div class="menu-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="menu-text">Jadwal</div>
+                    </div>
+                    <div class="menu-item" onclick="showReports()">
+                        <div class="menu-icon"><i class="fas fa-chart-bar"></i></div>
+                        <div class="menu-text">My Reports</div>
+                    </div>`;
+            }
+            
+            // Update stats based on role
+            updateStatsForRole();
+        }
+        
+        // Update stats based on user role
+        function updateStatsForRole() {
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            switch(currentUser.role) {
+                case 'admin':
+                    statCards[0].querySelector('.stat-number').textContent = '45';
+                    statCards[0].querySelector('.stat-label').textContent = 'Total WO';
+                    statCards[1].querySelector('.stat-number').textContent = '8';
+                    statCards[1].querySelector('.stat-label').textContent = 'User Aktif';
+                    statCards[2].querySelector('.stat-number').textContent = '3';
+                    statCards[2].querySelector('.stat-label').textContent = 'Mesin Critical';
+                    statCards[3].querySelector('.stat-number').textContent = '12';
+                    statCards[3].querySelector('.stat-label').textContent = 'Pending Import';
+                    break;
+                    
+                case 'spv_k3':
+                case 'spv_operator':
+                case 'spv_mekanik':
+                    statCards[0].querySelector('.stat-number').textContent = '7';
+                    statCards[0].querySelector('.stat-label').textContent = 'Perlu Verifikasi';
+                    statCards[1].querySelector('.stat-number').textContent = '15';
+                    statCards[1].querySelector('.stat-label').textContent = 'Disetujui';
+                    statCards[2].querySelector('.stat-number').textContent = '2';
+                    statCards[2].querySelector('.stat-label').textContent = 'Ditolak';
+                    statCards[3].querySelector('.stat-number').textContent = '98%';
+                    statCards[3].querySelector('.stat-label').textContent = 'Approval Rate';
+                    break;
+                    
+                case 'spv_rendal':
+                    statCards[0].querySelector('.stat-number').textContent = '12';
+                    statCards[0].querySelector('.stat-label').textContent = 'Siap Ditutup';
+                    statCards[1].querySelector('.stat-number').textContent = '28';
+                    statCards[1].querySelector('.stat-label').textContent = 'Ditutup Bulan Ini';
+                    statCards[2].querySelector('.stat-number').textContent = '3';
+                    statCards[2].querySelector('.stat-label').textContent = 'Perlu Review';
+                    statCards[3].querySelector('.stat-number').textContent = '95%';
+                    statCards[3].querySelector('.stat-label').textContent = 'Completion Rate';
+                    break;
+                    
+                default: // Teknisi
+                    const fieldName = currentUser.roleDisplay.replace('Teknisi ', '');
+                    statCards[0].querySelector('.stat-number').textContent = '5';
+                    statCards[0].querySelector('.stat-label').textContent = 'WO ' + fieldName;
+                    statCards[1].querySelector('.stat-number').textContent = '3';
+                    statCards[1].querySelector('.stat-label').textContent = 'Selesai Hari Ini';
+                    statCards[2].querySelector('.stat-number').textContent = '1';
+                    statCards[2].querySelector('.stat-label').textContent = 'Overdue';
+                    statCards[3].querySelector('.stat-number').textContent = '2';
+                    statCards[3].querySelector('.stat-label').textContent = 'Dijadwalkan';
+                    break;
+            }
+        }
+        
+        // Customize work orders list based on role
+        function customizeWorkOrdersByRole() {
+            const woList = document.querySelector('#woList .wo-item').parentNode;
+            const existingItems = woList.querySelectorAll('.wo-item');
+            existingItems.forEach(item => item.remove());
+            
+            let woItems = '';
+            
+            if (currentUser.role === 'admin') {
+                // ADMIN VIEW - See all WO with management perspective
+                woItems = `
+                    <div class="wo-item admin-wo" onclick="showWorkOrderDetail(1)">
+                        <div class="wo-title"><i class="fas fa-cog"></i> PM Generator Unit 1</div>
+                        <div class="wo-details">
+                            <i class="fas fa-user"></i> Assigned: Teknisi Mesin 1<br>
+                            <i class="fas fa-clock"></i> 15 Des 2024 - 08:00 | <i class="fas fa-exclamation-triangle"></i> High Priority
+                        </div>
+                        <div class="wo-status status-pending">Menunggu Verifikasi K3</div>
+                    </div>
+                    <div class="wo-item admin-wo" onclick="showWorkOrderDetail(2)">
+                        <div class="wo-title"><i class="fas fa-bolt"></i> Inspeksi Transformer 20kV</div>
+                        <div class="wo-details">
+                            <i class="fas fa-user"></i> Assigned: Teknisi Listrik<br>
+                            <i class="fas fa-clock"></i> 15 Des 2024 - 10:00 | <i class="fas fa-info-circle"></i> Normal Priority
+                        </div>
+                        <div class="wo-status status-progress">Sedang Dikerjakan</div>
+                    </div>
+                    <div class="wo-item admin-wo" onclick="showWorkOrderDetail(3)">
+                        <div class="wo-title"><i class="fas fa-tachometer-alt"></i> Kalibrasi Flow Meter</div>
+                        <div class="wo-details">
+                            <i class="fas fa-user"></i> Completed by: Teknisi IC<br>
+                            <i class="fas fa-clock"></i> 14 Des 2024 - Selesai
+                        </div>
+                        <div class="wo-status status-ready-close">Siap Ditutup</div>
+                    </div>`;
+                    
+            } else if (['spv_k3', 'spv_operator', 'spv_mekanik'].includes(currentUser.role)) {
+                // VERIFIKATOR OPEN VIEW - Only WO needing verification
+                woItems = `
+                    <div class="wo-item verifikator-wo" onclick="showWorkOrderDetail(1)">
+                        <div class="wo-title"><i class="fas fa-shield-alt"></i> PM Generator Unit 1 - Perlu Verifikasi</div>
+                        <div class="wo-details">
+                            <i class="fas fa-exclamation-triangle"></i> High Priority - K3 Check Required<br>
+                            <i class="fas fa-clock"></i> Submitted: 2 jam lalu | <i class="fas fa-user"></i> Teknisi Mesin 1
+                        </div>
+                        <div class="wo-status status-need-verification">Menunggu Approval</div>
+                    </div>
+                    <div class="wo-item verifikator-wo" onclick="showWorkOrderDetail(4)">
+                        <div class="wo-title"><i class="fas fa-hard-hat"></i> Maintenance Boiler - Safety Check</div>
+                        <div class="wo-details">
+                            <i class="fas fa-fire"></i> Critical Safety Check Required<br>
+                            <i class="fas fa-clock"></i> Submitted: 30 menit lalu | <i class="fas fa-user"></i> Teknisi Mesin 2
+                        </div>
+                        <div class="wo-status status-need-verification">Urgent - Perlu Approval</div>
+                    </div>`;
+                    
+            } else if (currentUser.role === 'spv_rendal') {
+                // VERIFIKATOR CLOSE VIEW - Only completed WO ready to close
+                woItems = `
+                    <div class="wo-item verifikator-wo" onclick="showWorkOrderDetail(3)">
+                        <div class="wo-title"><i class="fas fa-check-double"></i> Kalibrasi Flow Meter - Siap Ditutup</div>
+                        <div class="wo-details">
+                            <i class="fas fa-check"></i> Semua checklist selesai 100%<br>
+                            <i class="fas fa-clock"></i> Selesai: 1 jam lalu | <i class="fas fa-camera"></i> 5 foto dokumentasi
+                        </div>
+                        <div class="wo-status status-ready-close">Siap Ditutup</div>
+                    </div>
+                    <div class="wo-item verifikator-wo" onclick="showWorkOrderDetail(5)">
+                        <div class="wo-title"><i class="fas fa-wrench"></i> Service Cooling System - Complete</div>
+                        <div class="wo-details">
+                            <i class="fas fa-clipboard-check"></i> All tasks completed<br>
+                            <i class="fas fa-clock"></i> Selesai: 3 jam lalu | <i class="fas fa-file-alt"></i> Report ready
+                        </div>
+                        <div class="wo-status status-ready-close">Menunggu Penutupan</div>
+                    </div>`;
+                    
+            } else {
+                // TEKNISI VIEW - Only assigned tasks for their field
+                const fieldFilter = currentUser.role.includes('mesin1') ? 'Mesin 1' : 
+                                   currentUser.role.includes('mesin2') ? 'Mesin 2' :
+                                   currentUser.role.includes('listrik') ? 'Listrik' : 'Instrumen Control';
+                const fieldIcon = currentUser.role.includes('mesin') ? 'cog' : 
+                                 currentUser.role.includes('listrik') ? 'bolt' : 'microchip';
+                                 
+                woItems = `
+                    <div class="wo-item teknisi-wo" onclick="showWorkOrderDetail(1)">
+                        <div class="wo-title"><i class="fas fa-${fieldIcon}"></i> PM Generator Unit 1</div>
+                        <div class="wo-details">
+                            <i class="fas fa-map-marker-alt"></i> ${fieldFilter} - Generator Hall<br>
+                            <i class="fas fa-clock"></i> 15 Desember 2024 - 08:00 | <i class="fas fa-play-circle"></i> Ready to Start
+                        </div>
+                        <div class="wo-status status-assigned">Assigned to Me</div>
+                    </div>
+                    <div class="wo-item teknisi-wo" onclick="showWorkOrderDetail(6)">
+                        <div class="wo-title"><i class="fas fa-${fieldIcon}"></i> Inspeksi Rutin ${fieldFilter}</div>
+                        <div class="wo-details">
+                            <i class="fas fa-map-marker-alt"></i> ${fieldFilter} - Main Area<br>
+                            <i class="fas fa-clock"></i> 16 Desember 2024 - 09:00 | <i class="fas fa-clock"></i> Scheduled
+                        </div>
+                        <div class="wo-status status-pending">Dijadwalkan</div>
+                    </div>`;
+            }
+            
+            woList.innerHTML = woList.innerHTML + woItems;
+        }
+        
+        // Customize work order detail based on role
+        function customizeWorkOrderDetailByRole(id) {
+            const actionButtons = document.querySelector('.action-buttons');
+            actionButtons.innerHTML = '';
+            
+            switch(currentUser.role) {
+                case 'spv_k3':
+                case 'spv_operator':
+                case 'spv_mekanik':
+                    actionButtons.innerHTML = `
+                        <button class="btn-success" onclick="approveWO()">
+                            <i class="fas fa-check"></i> Setujui
+                        </button>
+                        <button class="btn-danger" onclick="rejectWO()">
+                            <i class="fas fa-times"></i> Tolak
+                        </button>`;
+                    break;
+                    
+                case 'spv_rendal':
+                    actionButtons.innerHTML = `
+                        <button class="btn-success" onclick="closeWO()">
+                            <i class="fas fa-lock"></i> Tutup WO
+                        </button>
+                        <button class="btn-danger" onclick="requestRevision()">
+                            <i class="fas fa-edit"></i> Minta Revisi
+                        </button>`;
+                    break;
+                    
+                case 'admin':
+                    actionButtons.innerHTML = `
+                        <button class="btn-success" onclick="reassignWO()">
+                            <i class="fas fa-user-tag"></i> Assign Ulang
+                        </button>
+                        <button class="btn-danger" onclick="cancelWO()">
+                            <i class="fas fa-ban"></i> Cancel WO
+                        </button>`;
+                    break;
+                    
+                default: // Teknisi
+                    actionButtons.innerHTML = `
+                        <button class="btn-success" onclick="completeWO()">
+                            <i class="fas fa-check"></i> Selesai
+                        </button>
+                        <button class="btn-danger" onclick="requestHelp()">
+                            <i class="fas fa-question-circle"></i> Minta Bantuan
+                        </button>`;
+                    break;
+            }
+        }
+        
+        // Additional functions for different roles
+        function approveWO() {
+            showNotification('Work Order disetujui dan diteruskan ke teknisi');
+            setTimeout(() => showWorkOrders(), 1500);
+        }
+        
+        function closeWO() {
+            showNotification('Work Order berhasil ditutup');
+            setTimeout(() => showWorkOrders(), 1500);
+        }
+        
+        function reassignWO() {
+            const newAssignee = prompt('Assign ke teknisi:');
+            if (newAssignee) {
+                showNotification('WO berhasil di-assign ke ' + newAssignee);
+                setTimeout(() => showWorkOrders(), 1500);
+            }
+        }
+        
+        function requestHelp() {
+            showNotification('Permintaan bantuan dikirim ke supervisor');
+        }
+        
+        function requestRevision() {
+            const notes = prompt('Catatan revisi:');
+            if (notes) {
+                showNotification('WO dikembalikan untuk revisi');
+                setTimeout(() => showWorkOrders(), 1500);
+            }
+        }
+        
+        function showUserManagement() {
+            showNotification('🔧 ADMIN: Membuka Kelola User...');
+            // In real app, this would navigate to user management screen
+        }
+        
+        function showDataImport() {
+            showNotification('📊 ADMIN: Membuka Import Data WO...');
+            // In real app, this would show import interface
+        }
+        
+        function showSettings() {
+            showNotification('⚙️ ADMIN: Membuka Pengaturan Sistem...');
+        }
+        
+        function showApprovalHistory() {
+            showNotification('📋 VERIFIKATOR: Membuka History Approval...');
+        }
+        
+        function showVerificationQueue() {
+            showNotification('✅ VERIFIKATOR: Menampilkan antrian verifikasi...');
+            showWorkOrders();
+        }
+        
+        function showCloseVerification() {
+            showNotification('🔒 SPV RENDAL: Menampilkan WO siap ditutup...');
+            showWorkOrders();
+        }
+        
+        function showMyTasks() {
+            showNotification('👷 TEKNISI: Menampilkan tugas saya...');
+            showWorkOrders();
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Randomly update some stats
+            const statNumbers = document.querySelectorAll('.stat-number');
+            if (Math.random() > 0.95) { // 5% chance every interval
+                const randomStat = statNumbers[Math.floor(Math.random() * statNumbers.length)];
+                const currentValue = parseInt(randomStat.textContent);
+                if (!isNaN(currentValue)) {
+                    randomStat.textContent = currentValue + (Math.random() > 0.5 ? 1 : -1);
+                }
+            }
+        }, 5000);
+
+        // Show work orders
+        function showWorkOrders() {
+            hideAllScreens();
+            document.getElementById('woList').style.display = 'block';
+            document.getElementById('woList').classList.add('fade-in');
+        }
+
+        // Show work order detail
+        function showWorkOrderDetail(id) {
+            hideAllScreens();
+            document.getElementById('woDetail').style.display = 'block';
+            document.getElementById('woDetail').classList.add('fade-in');
+        }
+
+        // Show schedule
+        function showSchedule() {
+            hideAllScreens();
+            document.getElementById('schedule').style.display = 'block';
+            document.getElementById('schedule').classList.add('fade-in');
+        }
+
+        // Show QR scanner
+        function showQRScanner() {
+            hideAllScreens();
+            document.getElementById('qrScanner').style.display = 'block';
+            document.getElementById('qrScanner').classList.add('fade-in');
+        }
+
+        // Show reports
+        function showReports() {
+            hideAllScreens();
+            document.getElementById('reports').style.display = 'block';
+            document.getElementById('reports').classList.add('fade-in');
+        }
+
+        // Hide all screens
+        function hideAllScreens() {
+            const screens = ['loginScreen', 'dashboard', 'woList', 'woDetail', 'schedule', 'qrScanner', 'reports'];
+            screens.forEach(screen => {
+                document.getElementById(screen).style.display = 'none';
+                document.getElementById(screen).classList.remove('fade-in');
+            });
+        }
+
+        // Update progress
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('#woDetail input[type="checkbox"]');
+            const completed = document.querySelectorAll('#woDetail input[type="checkbox"]:checked').length;
+            const total = checkboxes.length;
+            const progress = Math.round((completed / total) * 100);
+            
+            document.querySelector('.progress-fill').style.width = progress + '%';
+            document.querySelector('.progress-fill').parentNode.nextElementSibling.textContent = 'Progress: ' + progress + '%';
+        }
+
+        // Upload photo
+        function uploadPhoto() {
+            showNotification('Mengakses kamera...');
+            // Simulate photo upload
+            setTimeout(() => {
+                showNotification('Foto berhasil diupload');
+                // Add new photo to preview
+                const photoPreview = document.getElementById('photoPreview');
+                const emptySlot = photoPreview.querySelector('.photo-item i.fa-plus');
+                if (emptySlot) {
+                    const photoItem = emptySlot.parentElement;
+                    photoItem.innerHTML = '<img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0b981caf-f953-4128-8c4f-0fe35a396939.png" alt="Close-up photo of generator bearing inspection showing normal condition with no wear marks or damage" />';
+                }
+            }, 2000);
+        }
+
+        // Upload video
+        function uploadVideo() {
+            showNotification('Merekam video...');
+            setTimeout(() => {
+                showNotification('Video berhasil diupload');
+            }, 3000);
+        }
+
+        // Complete work order
+        function completeWO() {
+            const checkboxes = document.querySelectorAll('#woDetail input[type="checkbox"]:checked');
+            if (checkboxes.length < 3) {
+                showNotification('Minimal 3 checklist harus diselesaikan', 'error');
+                return;
+            }
+            
+            showNotification('Work Order berhasil diselesaikan!');
+            setTimeout(() => {
+                showWorkOrders();
+            }, 1500);
+        }
+
+        // Reject work order
+        function rejectWO() {
+            const reason = prompt('Masukkan alasan penolakan:');
+            if (reason) {
+                showNotification('Work Order ditolak: ' + reason);
+                setTimeout(() => {
+                    showWorkOrders();
+                }, 1500);
+            }
+        }
+
+        // Simulate QR scan
+        function simulateQRScan() {
+            showNotification('Scanning QR Code...');
+            setTimeout(() => {
+                showNotification('QR Code detected! Membuka Work Order...');
+                setTimeout(() => {
+                    showWorkOrderDetail(1);
+                }, 1000);
+            }, 2000);
+        }
+
+        // Calendar navigation
+        function previousMonth() {
+            showNotification('Navigasi ke bulan sebelumnya');
+        }
+
+        function nextMonth() {
+            showNotification('Navigasi ke bulan selanjutnya');
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Yakin ingin logout?')) {
+                hideAllScreens();
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                document.getElementById('userRole').value = '';
+                showNotification('Berhasil logout');
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.className = 'notification show';
+            
+            if (type === 'error') {
+                notification.style.background = '#dc3545';
+            } else {
+                notification.style.background = '#28a745';
+            }
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Add some interactive features
+        document.addEventListener('click', function(e) {
+            // Handle calendar day clicks
+            if (e.target.classList.contains('calendar-day') && e.target.classList.contains('has-task')) {
+                showNotification('Tanggal ' + e.target.textContent + ': 2 WO scheduled');
+            }
+            
+            // Handle stat card clicks
+            if (e.target.closest('.stat-card')) {
+                const statCard = e.target.closest('.stat-card');
+                const label = statCard.querySelector('.stat-label').textContent;
+                showNotification('Menampilkan detail: ' + label);
+            }
+        });
+
+        // Auto-save functionality
+        document.addEventListener('input', function(e) {
+            if (e.target.tagName === 'TEXTAREA') {
+                showNotification('Otomatis tersimpan', 'info');
+            }
+        });
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Randomly update some stats
+            const statNumbers = document.querySelectorAll('.stat-number');
+            if (Math.random() > 0.95) { // 5% chance every interval
+                const randomStat = statNumbers[Math.floor(Math.random() * statNumbers.length)];
+                const currentValue = parseInt(randomStat.textContent);
+                randomStat.textContent = currentValue + (Math.random() > 0.5 ? 1 : -1);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
+
